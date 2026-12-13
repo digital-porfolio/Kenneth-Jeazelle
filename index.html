@@ -249,111 +249,125 @@ section {position:relative;overflow:hidden}
   font-size:13px;
 }
 
-/* OUR STORY */
-#story {
-  padding:100px 7%;
-  background:var(--ivory);
-  background-image:radial-gradient(#c5b49a 0.5px,transparent .5px);
-  background-size:8px 8px;
+/* OUR MOMENTS - FLIP PHOTO CARDS */
+.moments-intro {
+  max-width:680px;
+  margin:18px auto 0;
+  color:#6b594d;
+  font-size:20px;
+  line-height:1.5;
 }
-.story-heading {
-  font-size:14px;
-  letter-spacing:9px;
-  color:var(--wine);
-}
-.story-layout {
+.gallery-grid {
   max-width:1100px;
-  margin:40px auto;
+  margin:45px auto 0;
   display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:55px;
-  align-items:center;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  perspective:1400px;
 }
-.story-text {
-  font-size:22px;
-  line-height:1.65;
+.moment-card {
+  min-width:0;
+  height:440px;
+  perspective:1400px;
+  cursor:pointer;
+  outline:none;
 }
-.story-text p {margin-bottom:22px}
-.story-photos {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-  align-items:center;
-}
-.story-photos img {
-  width:100%;
-  height:260px;
-  object-fit:cover;
-  padding:9px 9px 30px;
-  background:#fff;
-  box-shadow:0 7px 20px #4a28151c;
-}
-.story-photos img:nth-child(2) {margin-top:50px}
-.story-photos img:nth-child(3) {margin-top:-45px}
-
-/* FEATURED COUPLE PHOTO */
-.featured-portrait {
-  max-width:850px;
-  margin:65px auto 20px;
-  padding:14px;
-  background:#fffdf8;
-  border:1px solid rgba(153,119,75,.3);
-  box-shadow:0 18px 45px rgba(59,21,17,.14);
+.moment-inner {
   position:relative;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.2,.7,.2,1);
 }
-.featured-portrait:before {
-  content:"";
+.moment-card:hover .moment-inner,
+.moment-card:focus-visible .moment-inner,
+.moment-card.is-flipped .moment-inner {
+  transform:rotateY(180deg);
+}
+.moment-face {
   position:absolute;
-  inset:7px;
-  border:1px solid rgba(216,189,140,.65);
-  pointer-events:none;
-  z-index:1;
+  inset:0;
+  overflow:hidden;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border:9px solid #fff;
+  box-shadow:0 8px 24px #3b211522;
 }
-.featured-portrait img {
+.moment-front {
+  background:#fff;
+}
+.moment-front img {
   display:block;
   width:100%;
-  max-height:760px;
+  height:100%;
   object-fit:cover;
-  object-position:center 43%;
+  object-position:center;
 }
-.featured-caption {
-  text-align:center;
-  padding:24px 12px 18px;
-  color:var(--wine);
+.moment-front .rose-photo {
+  object-fit:contain;
+  object-position:center center;
+  background:#fffdf8;
 }
-.featured-caption .script {
-  font-size:clamp(30px,5vw,42px);
-  color:#8b4b43;
+.moment-front:after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:30%;
+  background:linear-gradient(transparent,rgba(35,10,8,.78));
+  pointer-events:none;
 }
-.featured-caption p:last-child {
+.moment-front-label {
+  position:absolute;
+  z-index:1;
+  left:18px;
+  right:18px;
+  bottom:17px;
+  color:#fffaf0;
   font-family:'Playfair Display',serif;
-  font-size:12px;
-  letter-spacing:4px;
-  margin-top:8px;
+  font-size:22px;
+  letter-spacing:2px;
+  text-shadow:0 2px 8px #0008;
+}
+.moment-back {
+  transform:rotateY(180deg);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+  text-align:center;
+  color:var(--ivory);
+  background:linear-gradient(145deg,#641616,#390604);
+  border:1px solid var(--gold);
+}
+.moment-back .script {
+  color:var(--gold);
+  font-size:clamp(28px,4vw,40px);
+  margin-bottom:14px;
+}
+.moment-back p {
+  max-width:440px;
+  font-size:clamp(17px,2vw,21px);
+  line-height:1.55;
+}
+.moment-back .moment-hint {
+  margin-top:24px;
+  color:#e5cda7;
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+@media(max-width:650px) {
+  .gallery-grid {grid-template-columns:1fr;max-width:430px;gap:20px}
+  .moment-card {height:420px}
+  .moments-intro {font-size:18px}
 }
 
-/* GALLERY */
 #gallery {
   padding:90px 6%;
   background:#eee5d6;
   text-align:center;
 }
-.gallery-grid {
-  max-width:1000px;
-  margin:45px auto 0;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.gallery-grid img {
-  width:100%;
-  height:340px;
-  object-fit:cover;
-  border:9px solid #fff;
-  box-shadow:0 5px 18px #3b211522;
-  transition:transform .4s;
-}
-.gallery-grid img:hover {transform:translateY(-7px)}
 
 /* SAVE THE DATE */
 #save-date {
@@ -425,6 +439,23 @@ section {position:relative;overflow:hidden}
   font-size:clamp(32px,7vw,55px);
 }
 .time-unit span {letter-spacing:3px;font-size:11px}
+.countdown {
+  color:#390604;
+  border:1px solid rgba(216,189,140,.9);
+  box-shadow:0 12px 28px rgba(0,0,0,.2);
+}
+.time-unit {color:#390604}
+.time-unit strong {
+  color:#390604;
+  font-weight:600;
+  text-shadow:none;
+}
+.time-unit span {
+  display:block;
+  color:#5a2924;
+  font-weight:700;
+  margin-top:7px;
+}
 
 /* ENTOURAGE */
 #entourage {
@@ -438,394 +469,252 @@ section {position:relative;overflow:hidden}
 .couple-parents {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:35px;
-  margin:40px auto;
+  gap:40px;
+  margin:45px auto;
 }
-.person-block h3 {
+.entourage-group {margin:35px 0}
+.entourage-group h3 {
   font-family:'Playfair Display',serif;
-  font-size:30px;
+  color:var(--burgundy);
+  font-size:25px;
   font-weight:400;
-}
-.person-block p {font-size:18px;line-height:1.5}
-.sponsor-title {
-  font-family:'Great Vibes',cursive;
-  font-size:39px;
-  margin:35px 0 10px;
-}
-.sponsor-list {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  max-width:750px;
-  margin:0 auto;
-  gap:8px 30px;
-}
-.sponsor-list p {font-size:16px;line-height:1.5}
-.role-list {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  max-width:750px;
-  margin:35px auto;
-  gap:25px;
-}
-.role-list p {font-size:17px;line-height:1.5}
-.role-list strong {
-  display:block;
-  text-transform:uppercase;
-  font-size:13px;
   letter-spacing:2px;
+  margin-bottom:15px;
+}
+.entourage-group p {
+  font-size:19px;
+  line-height:1.7;
+}
+.entourage-group .role {
+  display:block;
+  font-size:12px;
+  letter-spacing:3px;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin:18px 0 7px;
+}
+@media(max-width:650px) {
+  .venue-grid,.couple-parents {grid-template-columns:1fr}
 }
 
 /* DRESS CODE */
 #dress-code {
-  padding:85px 5%;
-  background:#eee5d6;
+  padding:100px 6%;
   text-align:center;
+  background:#eee5d6;
 }
 .dress-guide {
-  max-width:1000px;
-  margin:35px auto;
-  width:100%;
-  height:auto;
+  width:min(900px,100%);
   display:block;
-  border:8px solid #fffaf0;
-  box-shadow:0 10px 30px #3b211522;
+  margin:35px auto;
 }
-/* Compact two-column dress-code palette beneath the original image */
 .palette-groups {
-  display:grid;
-  grid-template-columns:repeat(2, minmax(0, 1fr));
-  gap:14px 18px;
-  width:min(100%, 760px);
-  margin:20px auto 12px;
-  text-align:center;
+  max-width:950px;
+  margin:35px auto 0;
 }
 .palette-group {
-  min-width:0;
-  padding:10px 9px;
-  background:rgba(255,250,240,.48);
-  border:1px solid rgba(91,55,43,.14);
+  margin:35px auto;
+  padding:25px;
+  border:1px solid #d8bd8c;
+  background:#fffaf0;
 }
 .palette-group h3 {
-  margin:0 0 9px;
-  color:#4b3429;
-  font-family:'Cormorant Garamond',serif;
-  font-size:15px;
-  font-weight:600;
-  letter-spacing:.7px;
-  line-height:1.25;
-  text-transform:uppercase;
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:400;
+  color:var(--burgundy);
+  margin-bottom:20px;
 }
 .swatch-row {
   display:flex;
   flex-wrap:wrap;
-  align-items:flex-start;
   justify-content:center;
-  gap:9px 12px;
+  gap:22px;
 }
-.swatch-item {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  min-width:54px;
-}
+.swatch-item {width:95px}
 .swatch {
-  width:30px;
-  height:30px;
-  flex:0 0 30px;
+  width:65px;
+  height:65px;
   border-radius:50%;
-  border:2px solid #fff;
-  box-shadow:0 2px 7px #0002;
+  border:1px solid #d8bd8c;
+  margin:0 auto 9px;
 }
 .swatch-label {
-  margin:0;
-  color:#514239;
-  font-size:9px;
-  line-height:1.2;
-  letter-spacing:.25px;
-  text-transform:uppercase;
+  font-size:13px;
+  color:#5a2924;
 }
 .palette-note {
-  margin:7px 0 0;
-  color:#6b594d;
-  font-family:'Cormorant Garamond',serif;
-  font-size:11px;
-  line-height:1.35;
-}
-@media(max-width:700px) {
-  .palette-groups {gap:9px; margin:16px auto 10px}
-  .palette-group {padding:9px 5px}
-  .palette-group h3 {font-size:12px}
-  .swatch-row {gap:8px 7px}
-  .swatch-item {min-width:47px}
-  .swatch {width:30px;height:30px;flex:0 0 30px}
-  .swatch-label {font-size:8px}
-  .palette-note {font-size:10px}
-}
-@media(max-width:390px) {
-  .palette-groups {gap:7px}
-  .palette-group {padding:8px 4px}
-  .palette-group h3 {font-size:10px}
-  .swatch-row {gap:7px 4px}
-  .swatch-item {min-width:42px}
-  .swatch {width:30px;height:30px;flex:0 0 30px}
-  .swatch-label {font-size:7px}
+  max-width:700px;
+  margin:18px auto 0;
+  font-size:17px;
+  line-height:1.5;
 }
 
 /* GIFT GUIDE */
 #gift {
-  padding:110px 20px;
-  background:var(--ivory);
+  padding:100px 20px;
   text-align:center;
+  color:var(--ivory);
+  background:linear-gradient(145deg,#641616,#390604);
 }
-.gift-icon {font-size:60px;color:var(--wine)}
+.story-heading {
+  font-family:'Great Vibes',cursive;
+  color:var(--gold);
+  font-size:clamp(42px,8vw,65px);
+  line-height:1.1;
+}
+.gift-icon {
+  font-size:38px;
+  color:var(--gold);
+  margin:25px auto;
+}
 .gift-copy {
-  max-width:570px;
-  margin:20px auto;
-  font-size:24px;
-  line-height:1.6;
+  max-width:680px;
+  margin:25px auto;
+  font-size:21px;
+  line-height:1.7;
 }
 .gift-thanks {
-  letter-spacing:7px;
-  font-size:17px;
-  margin-top:35px;
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:13px;
   line-height:2;
+  margin-top:40px;
 }
 
 /* FINAL NOTE */
 #final-note {
   padding:100px 20px;
   text-align:center;
-  background:#f2eadc;
+  background:#eee5d6;
 }
 .final-copy {
-  max-width:480px;
-  margin:30px auto;
-  font-size:24px;
-  line-height:1.6;
+  max-width:600px;
+  margin:35px auto;
+  font-size:22px;
+  line-height:1.7;
 }
 .final-monogram {
   font-family:'Playfair Display',serif;
-  font-size:60px;
-  margin:45px 0 20px;
+  color:var(--burgundy);
+  font-size:clamp(90px,20vw,150px);
+  margin:35px auto;
 }
-.final-monogram span {
-  border-left:1px solid var(--wine);
-  padding-left:20px;
-  margin-left:20px;
-}
+.final-monogram span {color:#a77b55}
 
 /* RSVP */
 #rsvp {
-  position:relative;
-  isolation:isolate;
-  background:
-    radial-gradient(ellipse at 12% 10%,rgba(128,39,34,.38),transparent 38%),
-    radial-gradient(ellipse at 90% 90%,rgba(128,39,34,.28),transparent 35%),
-    linear-gradient(145deg,#4a0908 0%,#300403 58%,#210201 100%);
+  padding:100px 20px;
+  background:linear-gradient(145deg,#4b0807,#290302);
   color:var(--ivory);
-  padding:110px 20px 120px;
-  text-align:center;
-}
-#rsvp:before,#rsvp:after {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  pointer-events:none;
-  border:1px solid rgba(216,189,140,.34);
-}
-#rsvp:before {
-  inset:18px;
-  border-radius:190px 190px 0 0;
-}
-#rsvp:after {
-  inset:27px;
-  border-radius:180px 180px 0 0;
-  border-color:rgba(216,189,140,.13);
 }
 .rsvp-heading {
+  text-align:center;
   font-family:'Playfair Display',serif;
-  font-size:clamp(55px,12vw,90px);
+  font-size:clamp(45px,8vw,70px);
   font-weight:400;
-  letter-spacing:10px;
-  color:var(--gold);
-  text-shadow:0 5px 24px rgba(0,0,0,.25);
+  letter-spacing:8px;
 }
 .rsvp-subtitle {
-  letter-spacing:5px;
+  text-align:center;
+  color:var(--gold);
+  letter-spacing:4px;
   font-size:12px;
-  margin:15px 0 38px;
-  color:#f2dfbd;
+  margin:15px auto 40px;
 }
 .rsvp-form {
-  max-width:610px;
+  max-width:650px;
   margin:auto;
-  text-align:left;
-  color:var(--ivory);
-  position:relative;
-  z-index:1;
 }
 .form-card {
-  position:relative;
-  background:linear-gradient(145deg,rgba(105,27,24,.96),rgba(57,6,4,.98));
-  border:1px solid rgba(216,189,140,.55);
-  box-shadow:0 12px 30px rgba(13,0,0,.22),inset 0 1px 0 rgba(255,235,205,.08);
-  padding:24px 25px;
-  margin:15px 0;
-  border-radius:3px;
+  background:#fffaf0;
+  color:#390604;
+  padding:25px;
+  margin:18px 0;
+  border-radius:4px;
+  box-shadow:0 5px 18px #16000033;
 }
-.form-card:first-child {
-  text-align:center;
-  padding:30px 24px;
-}
-.form-card:first-child strong {
-  display:block;
+.form-card strong {
   font-family:'Playfair Display',serif;
-  font-size:25px;
-  font-weight:400;
-  letter-spacing:1px;
-  color:var(--gold);
+  font-size:22px;
 }
-.form-card:first-child p {color:#f1e3ce}
 .form-card label {
   display:block;
   font-size:18px;
-  margin-bottom:10px;
-  color:#f7eddf;
+  margin-bottom:12px;
 }
-.form-card input:not([type="radio"],[type="checkbox"]),
+.form-card input[type="text"],
+.form-card input[type="email"],
 .form-card textarea {
   width:100%;
+  padding:13px;
   border:0;
-  border-bottom:1px solid rgba(216,189,140,.58);
+  border-bottom:1px solid #bda98e;
+  background:transparent;
   outline:none;
-  padding:12px 3px;
+  color:#390604;
   font-size:17px;
-  color:#fff5e6;
-  background:rgba(35,3,2,.28);
-  border-radius:2px 2px 0 0;
-  transition:border-color .25s,background .25s;
-}
-.form-card input::placeholder,
-.form-card textarea::placeholder {
-  color:rgba(244,237,223,.58);
-}
-.form-card textarea {
-  resize:vertical;
-  min-height:75px;
 }
 .form-card input:focus,
-.form-card textarea:focus {
-  border-color:var(--gold);
-  background:rgba(35,3,2,.48);
-}
-.required {color:#f0c98d}
+.form-card textarea:focus {border-bottom:2px solid #641616}
+.required {color:#a51b1b}
 .radio-line {
   display:flex!important;
   align-items:center;
   gap:12px;
-  margin:14px 0 4px!important;
-  font-size:17px!important;
-  color:#f7eddf;
+  margin:15px 0!important;
 }
-.radio-line input {
-  width:17px;
-  height:17px;
-  accent-color:#d8bd8c;
-  flex:0 0 auto;
-}
+.radio-line input {accent-color:#641616}
 .submit-btn {
   border:1px solid var(--gold);
-  background:linear-gradient(135deg,#d8bd8c,#b99560);
-  color:#390604;
-  padding:15px 38px;
-  border-radius:2px;
+  padding:15px 40px;
+  background:var(--gold);
+  color:var(--burgundy);
   letter-spacing:3px;
-  text-transform:uppercase;
   font-size:12px;
-  font-weight:600;
-  box-shadow:0 8px 22px rgba(0,0,0,.25);
   transition:.3s;
 }
 .submit-btn:hover {
-  background:#f0dfbd;
-  transform:translateY(-2px);
+  background:transparent;
+  color:var(--gold);
 }
 .submit-btn:disabled {
-  opacity:.65;
+  opacity:.6;
   cursor:wait;
-  transform:none;
 }
 #form-message {
+  margin:20px auto;
+  font-size:17px;
   color:var(--gold);
-  text-align:center;
-  margin:20px auto 0;
-  font-size:18px;
   line-height:1.5;
-  max-width:520px;
 }
-#rsvp iframe {display:none}
+#rsvp-frame {display:none}
 
-/* FOOTER */
 footer {
+  padding:30px 15px;
+  text-align:center;
   background:#240302;
   color:var(--gold);
-  text-align:center;
-  padding:30px 15px;
   letter-spacing:3px;
-  font-size:12px;
+  font-size:11px;
 }
 
 /* RESPONSIVE */
-@media(max-width:900px) {
-  .story-layout {grid-template-columns:1fr;gap:35px}
-  .story-photos {max-width:650px;margin:auto}
-  .venue-grid {gap:15px}
-}
-@media(max-width:700px) {
+@media(max-width:650px) {
   .cover-verse {
-    left:8%;
-    right:8%;
-    max-width:none;
-    top:25px;
-    font-size:10px;
+    position:relative;
+    top:auto;
+    left:auto;
+    margin:0 auto 30px;
+    text-align:center;
   }
-  .cover-content {padding-top:45px}
-  .cover-name {letter-spacing:7px}
-  .countdown {
-    padding:25px 8px;
-    gap:5px;
-  }
-  .time-unit span {
-    font-size:9px;
-    letter-spacing:1px;
-  }
-  .form-card {padding:21px 18px}
-}
-@media(max-width:600px) {
-  .gallery-grid {grid-template-columns:1fr}
-  .gallery-grid img {height:300px}
-  .venue-grid {grid-template-columns:1fr}
-  .couple-parents {gap:15px}
-  .person-block p {font-size:15px}
-  .sponsor-list {gap:6px 12px}
-  .sponsor-list p {font-size:13px}
-  .role-list {gap:20px 10px}
-  .role-list p {font-size:14px}
-  .gift-copy,.final-copy {font-size:20px}
-  #gallery,#entourage {padding:75px 6%}
-}
-@media(max-width:390px) {
-  .cover-name {letter-spacing:7px}
-  .countdown {
-    padding:25px 8px;
-    gap:5px;
-  }
-  .time-unit span {
-    font-size:9px;
-    letter-spacing:1px;
-  }
-  .form-card {padding:21px 18px}
+  .cover-content {width:100%}
+  .cover-name {letter-spacing:6px}
+  .section-title {letter-spacing:4px}
+  .countdown {padding:25px 8px;gap:5px}
+  .time-unit strong {font-size:30px}
+  .time-unit span {font-size:9px;letter-spacing:1px}
+  #gallery,#venues,#entourage,#dress-code {padding:70px 5%}
 }
 </style>
 </head>
@@ -838,167 +727,250 @@ footer {
     <div class="envelope" id="envelope" onclick="openInvitation()">
       <div class="flap"></div>
       <div class="envelope-copy">
-        <h1>YOU<br>ARE<br>INVITED</h1>
+        <p class="eyebrow">Together with our families</p>
+        <h1 class="script">You are invited</h1>
       </div>
       <div class="seal">KJ</div>
     </div>
-    <div class="envelope-hint">click the envelope to see the details</div>
+    <p class="envelope-hint">Tap to open your invitation</p>
   </div>
 </section>
 
-<!-- WEDDING COVER -->
+<!-- COVER -->
 <section id="cover">
   <div class="cover-border"></div>
-  <p class="cover-verse">
-    ECCLESIASTES 4:9–10<br>
-    "TWO ARE BETTER THAN ONE — FOR IF THEY FALL, ONE WILL LIFT UP HIS FELLOW."
-  </p>
-  <div class="cover-content reveal">
-    <div class="monogram"><span>K</span><span>J</span></div>
-    <p class="cover-small">THE WEDDING OF</p>
+
+  <div class="cover-verse">
+    "Two are better than one... If either of them falls down,
+    one can help the other up."
+    <br><br>
+    <strong>ECCLESIASTES 4:9–10</strong>
+  </div>
+
+  <div class="cover-content">
+    <div class="monogram">K<span>J</span></div>
+    <p class="cover-small">THE WEDDING CELEBRATION OF</p>
     <h1 class="cover-name">KENNETH</h1>
-    <p class="script cover-and">and</p>
+    <p class="cover-and script gold">and</p>
     <h1 class="cover-name">JEAZELLE</h1>
-    <p class="cover-date">MAY 30, 2027 · 3:00 PM</p>
+    <p class="cover-date">MAY 30, 2027</p>
   </div>
 </section>
 
-<!-- OUR STORY -->
-<section id="story">
-  <div class="story-heading">OUR<br>STORY</div>
-
-  <div class="story-layout">
-    <div class="story-text reveal">
-      <p>Some of the best things in life happen when we least expect them.</p>
-
-      <p>Our story began in 2024, in a place far from home — Taiwan. Through common friends, two strangers met, not knowing that this simple encounter would change their lives.</p>
-
-      <p>There was no grand plan, no expectation, and no idea that love was just around the corner. But through time, conversations, and shared moments, something beautiful began to grow.</p>
-
-      <p>What started as an unexpected meeting became a meaningful connection, and eventually, a love we are choosing to cherish forever.</p>
-
-      <p><em>Because sometimes, the love we never planned becomes the love we prayed for.</em></p>
-    </div>
-
-    <div class="story-photos reveal">
-      <img src="taiwan.jpeg" alt="Kenneth and Jeazelle together in Taiwan">
-      <img src="couple-burgundy.jpeg" alt="Kenneth and Jeazelle">
-      <img src="couple-travel.jpeg" alt="Kenneth and Jeazelle traveling">
-    </div>
-  </div>
-
-  <!-- NEW FEATURED PHOTO -->
-  <div class="featured-portrait reveal">
-    <img src="couple-flowers.jpeg"
-         alt="Kenneth and Jeazelle holding a bouquet of red roses"
-         loading="lazy">
-    <div class="featured-caption">
-      <p class="script">A love worth celebrating</p>
-      <p>KENNETH & JEAZELLE</p>
-    </div>
-  </div>
-</section>
-
-<!-- PHOTO GALLERY -->
+<!-- OUR MOMENTS -->
 <section id="gallery">
   <p class="eyebrow">A collection of memories</p>
   <h2 class="section-title reveal">OUR MOMENTS</h2>
   <div class="ornament">✧</div>
-  <p class="moments-intro reveal">Every picture holds a memory, and every memory is part of the love story that brought us here. Tap each photograph to read its story.</p>
+  <p class="moments-intro">
+    Every picture holds a story, and every story brings us closer to forever.
+    Tap or hover over each photo to discover our memories.
+  </p>
 
   <div class="gallery-grid">
-    <div class="reveal">
-      <img src="taiwan.jpeg" alt="Kenneth and Jeazelle together in Taiwan" loading="lazy">
+
+    <div class="moment-card" tabindex="0" role="button" aria-label="Flip photo to read our story">
+      <div class="moment-inner">
+        <div class="moment-face moment-front">
+          <img src="taiwan.jpeg" alt="Our beginning in Taiwan">
+          <div class="moment-front-label">WHERE IT BEGAN</div>
+        </div>
+        <div class="moment-face moment-back">
+          <div class="script">Where it began...</div>
+          <p>
+            Our story began in 2024, in a place far from home — Taiwan.
+            Through common friends, two strangers met, not knowing that
+            this simple encounter would change their lives.
+          </p>
+          <span class="moment-hint">Tap to turn back</span>
+        </div>
+      </div>
     </div>
-    <div class="reveal">
-      <img src="couple-travel.jpeg" alt="Kenneth and Jeazelle traveling together" loading="lazy">
+
+    <div class="moment-card" tabindex="0" role="button" aria-label="Flip photo to read our memory">
+      <div class="moment-inner">
+        <div class="moment-face moment-front">
+          <img src="couple-travel.jpeg" alt="Our travels together">
+          <div class="moment-front-label">LITTLE ADVENTURES</div>
+        </div>
+        <div class="moment-face moment-back">
+          <div class="script">Little adventures</div>
+          <p>
+            From simple conversations to unforgettable adventures,
+            we learned that the best moments are not always planned.
+            They are the memories we create together.
+          </p>
+          <span class="moment-hint">Tap to turn back</span>
+        </div>
+      </div>
     </div>
-    <div class="reveal">
-      <img src="couple-burgundy.jpeg" alt="Kenneth and Jeazelle in burgundy" loading="lazy">
+
+    <div class="moment-card" tabindex="0" role="button" aria-label="Flip photo to read our memory">
+      <div class="moment-inner">
+        <div class="moment-face moment-front">
+          <img src="couple-burgundy.jpeg" alt="A special moment together">
+          <div class="moment-front-label">A LOVE THAT GREW</div>
+        </div>
+        <div class="moment-face moment-back">
+          <div class="script">A love that grew</div>
+          <p>
+            Through every season, every challenge, and every shared smile,
+            our connection grew into something beautiful — a love we
+            are grateful to call our own.
+          </p>
+          <span class="moment-hint">Tap to turn back</span>
+        </div>
+      </div>
     </div>
+
+    <div class="moment-card" tabindex="0" role="button" aria-label="Flip photo to read our promise">
+      <div class="moment-inner">
+        <div class="moment-face moment-front">
+          <img class="rose-photo" src="couple-flowers.jpeg" alt="Kenneth and Jeazelle with flowers">
+          <div class="moment-front-label">OUR FOREVER</div>
+        </div>
+        <div class="moment-face moment-back">
+          <div class="script">Our forever</div>
+          <p>
+            Because sometimes, the love we never planned becomes
+            the love we prayed for. And now, we get to choose each
+            other for all the days to come.
+          </p>
+          <span class="moment-hint">Tap to turn back</span>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <!-- SAVE THE DATE -->
 <section id="save-date">
-  <p class="eyebrow">Mark your calendar</p>
-  <h2 class="section-title">SAVE THE DATE</h2>
+  <p class="eyebrow gold">The beginning of forever</p>
+  <h2 class="section-title reveal">SAVE THE DATE</h2>
   <div class="ornament">✧</div>
 
   <div class="date-frame">
-    <p class="date-number">30</p>
-    <p class="eyebrow">MAY · 2027</p>
-    <p style="margin-top:15px;font-size:18px">SUNDAY · 3:00 PM</p>
+    <p class="eyebrow">SUNDAY</p>
+    <div class="date-number">
+      <span>30</span>
+      MAY
+    </div>
+    <p class="cover-small">TWO THOUSAND TWENTY SEVEN</p>
   </div>
 
   <div class="countdown" id="countdown">
-    <div class="time-unit"><strong id="days">000</strong><span>DAYS</span></div>
-    <div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div>
-    <div class="time-unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
-    <div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+    <div class="time-unit">
+      <strong id="days">000</strong>
+      <span>DAYS</span>
+    </div>
+    <div class="time-unit">
+      <strong id="hours">00</strong>
+      <span>HOURS</span>
+    </div>
+    <div class="time-unit">
+      <strong id="minutes">00</strong>
+      <span>MINUTES</span>
+    </div>
+    <div class="time-unit">
+      <strong id="seconds">00</strong>
+      <span>SECONDS</span>
+    </div>
   </div>
+
+  <p class="date-location">
+    MAY 30, 2027<br>
+    A DAY TO REMEMBER
+  </p>
 </section>
 
 <!-- VENUES -->
 <section id="venues">
-  <p class="eyebrow">Where we begin forever</p>
-  <h2 class="section-title reveal">THE VENUES</h2>
+  <p class="eyebrow">Join us as we celebrate</p>
+  <h2 class="section-title reveal">THE WEDDING DAY</h2>
   <div class="ornament">✧</div>
 
   <div class="venue-grid">
-    <div class="venue-card reveal">
-      <img src="church.jpeg" alt="Saints Peter and Paul Parish Church" loading="lazy">
-      <h3>The Ceremony</h3>
-      <p>Saints Peter & Paul Parish Church<br>Calasiao, Pangasinan<br>3:00 PM</p>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Saints+Peter+and+Paul+Parish+Church+Calasiao+Pangasinan" target="_blank" rel="noopener">GET DIRECTIONS</a>
+    <div class="venue-card">
+      <img src="church.jpeg" alt="Wedding ceremony venue">
+      <p class="eyebrow">THE CEREMONY</p>
+      <h3>Saints Peter & Paul Parish Church</h3>
+      <p>Calasiao, Pangasinan</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Saints+Peter+and+Paul+Parish+Church+Calasiao+Pangasinan" target="_blank" rel="noopener">VIEW LOCATION</a>
     </div>
 
-    <div class="venue-card reveal">
-      <img src="reception.jpeg" alt="The Village Royale Event Center" loading="lazy">
-      <h3>The Reception</h3>
-      <p>The Village Royale Event Center<br>Bued, Calasiao, Pangasinan</p>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Village+Royale+Event+Center+Bued+Calasiao+Pangasinan" target="_blank" rel="noopener">GET DIRECTIONS</a>
+    <div class="venue-card">
+      <img src="reception.jpeg" alt="Wedding reception venue">
+      <p class="eyebrow">THE RECEPTION</p>
+      <h3>The Village Royale Event Center</h3>
+      <p>Bued, Pangasinan</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Village+Royale+Event+Center+Bued+Pangasinan" target="_blank" rel="noopener">VIEW LOCATION</a>
     </div>
   </div>
 </section>
 
 <!-- ENTOURAGE -->
 <section id="entourage">
-  <p class="eyebrow">With the people we love</p>
-  <h2 class="section-title reveal">OUR ENTOURAGE</h2>
-  <div class="ornament">✧</div>
-
   <div class="entourage-inner">
+    <p class="eyebrow">With the love and support of our families</p>
+    <h2 class="section-title reveal">THE ENTOURAGE</h2>
+    <div class="ornament">✧</div>
+
     <div class="couple-parents">
-      <div class="person-block reveal">
+      <div class="entourage-group">
         <h3>Parents of the Groom</h3>
-        <p>Mr. & Mrs. [Names]</p>
+        <p>
+          <span class="role">Father</span>
+          [Father's Name]
+          <span class="role">Mother</span>
+          [Mother's Name]
+        </p>
       </div>
-      <div class="person-block reveal">
+
+      <div class="entourage-group">
         <h3>Parents of the Bride</h3>
-        <p>Mr. & Mrs. [Names]</p>
+        <p>
+          <span class="role">Father</span>
+          [Father's Name]
+          <span class="role">Mother</span>
+          [Mother's Name]
+        </p>
       </div>
     </div>
 
-    <h3 class="sponsor-title">Principal Sponsors</h3>
-    <div class="sponsor-list">
-      <p>Mr. [Name]<strong>Ninong</strong></p>
-      <p>Mrs. [Name]<strong>Ninang</strong></p>
+    <div class="entourage-group">
+      <h3>Principal Sponsors</h3>
+      <span class="role">To stand as witnesses to our marriage</span>
+      <p>
+        [Names of Principal Sponsors]
+      </p>
     </div>
 
-    <div class="role-list">
-      <p>Mr. Raihann Castro<br>Mr. John Lloyd Jaime<br>Mr. Allan Ursua<strong>Groomsmen</strong></p>
-      <p>Ms. Guyen Aduca<strong>Ring Bearer</strong></p>
-      <p>Mr. Mishael Castro<strong>Coin Bearer</strong></p>
-      <p>Mr. Kyle Andre Abdon Acuzar<strong>Bible Bearer</strong></p>
+    <div class="entourage-group">
+      <h3>Best Man & Maid of Honor</h3>
+      <p>
+        <span class="role">Best Man</span>
+        [Name]
+        <span class="role">Maid of Honor</span>
+        [Name]
+      </p>
     </div>
 
-    <p class="small-label" style="margin-top:30px">Flower Girls</p>
-    <p style="font-size:18px;line-height:1.8;margin-top:12px">
-      Skye Keerleigh Laygo<br>
-      Preya De Vera<br>
-      Ava Chandale C. Surio
-    </p>
+    <div class="entourage-group">
+      <h3>Bridesmaids & Groomsmen</h3>
+      <p>
+        [Names of Bridesmaids and Groomsmen]
+      </p>
+    </div>
+
+    <div class="entourage-group">
+      <h3>Flower Girls</h3>
+      <p style="font-size:18px;line-height:1.8;margin-top:12px">
+        Skye Keerleigh Laygo<br>
+        Preya De Vera<br>
+        Ava Chandale C. Surio
+      </p>
+    </div>
   </div>
 </section>
 
@@ -1190,6 +1162,19 @@ const observer = new IntersectionObserver(entries => {
 }, {threshold:0.12});
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// OUR MOMENTS - FLIP PHOTOS
+document.querySelectorAll('.moment-card').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('is-flipped');
+  });
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      card.classList.toggle('is-flipped');
+    }
+  });
+});
 
 // COUNTDOWN
 const weddingDate = new Date('2027-05-30T15:00:00+08:00').getTime();
