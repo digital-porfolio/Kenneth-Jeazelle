@@ -663,6 +663,26 @@ section {position:relative;overflow:hidden}
   margin-top:35px;
   line-height:2;
 }
+.gift-qr-wrap {
+  width:min(260px,78vw);
+  margin:28px auto 0;
+  padding:12px;
+  background:#fff;
+  border:1px solid rgba(153,119,75,.45);
+  box-shadow:0 10px 28px rgba(59,21,17,.12);
+}
+.gift-qr {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.gift-qr-caption {
+  margin:14px auto 0;
+  max-width:420px;
+  font-size:17px;
+  line-height:1.5;
+  color:var(--dark);
+}
 
 /* FINAL NOTE */
 #final-note {
@@ -1235,6 +1255,14 @@ footer {
     request no boxed gifts—a monetary contribution toward our future
     together would be deeply appreciated.
   </p>
+
+  <div class="gift-qr-wrap">
+    <img class="gift-qr"
+         src="qr-code.jpeg"
+         alt="InstaPay QR code for monetary wedding gifts"
+         loading="lazy">
+  </div>
+  <p class="gift-qr-caption">For monetary gifts, you may scan the InstaPay QR code above. Thank you for your generosity and love.</p>
 
   <p class="gift-thanks">THANK YOU<br>FOR YOUR KINDNESS</p>
 </section>
