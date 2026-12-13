@@ -249,159 +249,111 @@ section {position:relative;overflow:hidden}
   font-size:13px;
 }
 
-/* OUR MOMENTS */
-#gallery {
-  padding:100px 6%;
+/* OUR STORY */
+#story {
+  padding:100px 7%;
   background:var(--ivory);
-  background-image:radial-gradient(#c5b49a .5px,transparent .5px);
+  background-image:radial-gradient(#c5b49a 0.5px,transparent .5px);
   background-size:8px 8px;
-  text-align:center;
 }
-.moments-intro {
-  max-width:650px;
-  margin:18px auto 35px;
-  font-size:21px;
-  line-height:1.55;
+.story-heading {
+  font-size:14px;
+  letter-spacing:9px;
+  color:var(--wine);
 }
-.featured-moment {
-  width:min(440px,92%);
-  margin:35px auto 65px;
-  padding:12px;
+.story-layout {
+  max-width:1100px;
+  margin:40px auto;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:55px;
+  align-items:center;
+}
+.story-text {
+  font-size:22px;
+  line-height:1.65;
+}
+.story-text p {margin-bottom:22px}
+.story-photos {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  align-items:center;
+}
+.story-photos img {
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  padding:9px 9px 30px;
+  background:#fff;
+  box-shadow:0 7px 20px #4a28151c;
+}
+.story-photos img:nth-child(2) {margin-top:50px}
+.story-photos img:nth-child(3) {margin-top:-45px}
+
+/* FEATURED COUPLE PHOTO */
+.featured-portrait {
+  max-width:850px;
+  margin:65px auto 20px;
+  padding:14px;
   background:#fffdf8;
-  border:1px solid rgba(153,119,75,.35);
-  box-shadow:0 18px 45px rgba(59,21,17,.15);
+  border:1px solid rgba(153,119,75,.3);
+  box-shadow:0 18px 45px rgba(59,21,17,.14);
   position:relative;
 }
-.featured-moment:before {
+.featured-portrait:before {
   content:"";
   position:absolute;
-  inset:6px;
-  border:1px solid rgba(216,189,140,.7);
+  inset:7px;
+  border:1px solid rgba(216,189,140,.65);
   pointer-events:none;
   z-index:1;
 }
-.featured-moment img {
+.featured-portrait img {
   display:block;
   width:100%;
-  height:auto;
-  max-height:560px;
-  object-fit:contain;
-  object-position:center;
-  background:#f8f3e9;
+  max-height:760px;
+  object-fit:cover;
+  object-position:center 43%;
 }
 .featured-caption {
   text-align:center;
-  padding:19px 10px 12px;
+  padding:24px 12px 18px;
   color:var(--wine);
 }
 .featured-caption .script {
-  font-size:clamp(29px,5vw,39px);
+  font-size:clamp(30px,5vw,42px);
   color:#8b4b43;
 }
 .featured-caption p:last-child {
   font-family:'Playfair Display',serif;
-  font-size:11px;
+  font-size:12px;
   letter-spacing:4px;
-  margin-top:7px;
+  margin-top:8px;
+}
+
+/* GALLERY */
+#gallery {
+  padding:90px 6%;
+  background:#eee5d6;
+  text-align:center;
 }
 .gallery-grid {
-  max-width:1050px;
-  margin:42px auto 0;
+  max-width:1000px;
+  margin:45px auto 0;
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:22px;
-  perspective:1400px;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
-.flip-card {
-  min-width:0;
-  height:390px;
-  border:0;
-  padding:0;
-  background:transparent;
-  text-align:inherit;
-  color:inherit;
-  perspective:1200px;
-  -webkit-tap-highlight-color:transparent;
-}
-.flip-card-inner {
-  display:block;
-  position:relative;
+.gallery-grid img {
   width:100%;
-  height:100%;
-  transform-style:preserve-3d;
-  transition:transform .85s cubic-bezier(.2,.75,.25,1);
-  box-shadow:0 9px 25px rgba(59,33,21,.13);
-}
-.flip-card-front {display:block}
-.flip-card-back {display:flex}
-.flip-card.is-flipped .flip-card-inner {transform:rotateY(180deg)}
-.flip-card:focus-visible {outline:2px solid var(--wine);outline-offset:5px}
-.flip-card-front,.flip-card-back {
-  position:absolute;
-  inset:0;
-  backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;
-  border:9px solid #fffdf8;
-  outline:1px solid rgba(153,119,75,.28);
-  overflow:hidden;
-}
-.flip-card-front {background:#fffdf8}
-.flip-card-front img {
-  width:100%;
-  height:100%;
-  display:block;
+  height:340px;
   object-fit:cover;
-  object-position:center;
+  border:9px solid #fff;
+  box-shadow:0 5px 18px #3b211522;
+  transition:transform .4s;
 }
-.flip-card-front:after {
-  content:"TAP TO READ THE STORY";
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  padding:13px 5px;
-  color:#fff;
-  background:linear-gradient(transparent,rgba(39,4,3,.82));
-  font-size:10px;
-  letter-spacing:2px;
-  text-align:center;
-}
-.flip-card-back {
-  transform:rotateY(180deg);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:24px 19px;
-  color:var(--ivory);
-  background:linear-gradient(145deg,#5a1110,#300403);
-  border-color:#f8f1e6;
-  text-align:center;
-}
-.flip-card-back .moment-number {
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  margin-bottom:17px;
-}
-.flip-card-back h3 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(23px,2.5vw,30px);
-  font-weight:400;
-  color:var(--gold);
-  margin-bottom:16px;
-}
-.flip-card-back p {
-  font-size:19px;
-  line-height:1.5;
-}
-.flip-card-back .flip-hint {
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:23px;
-  color:#d8bd8c;
-}
+.gallery-grid img:hover {transform:translateY(-7px)}
 
 /* SAVE THE DATE */
 #save-date {
@@ -523,89 +475,54 @@ section {position:relative;overflow:hidden}
   letter-spacing:2px;
 }
 
-/* MINIMALIST DRESS CODE */
+/* DRESS CODE */
 #dress-code {
-  padding:65px 5%;
-  background:#eee8dc;
+  padding:85px 5%;
+  background:#eee5d6;
   text-align:center;
-  background-image:radial-gradient(#c5b49a .35px,transparent .35px);
-  background-size:8px 8px;
 }
-.dress-guide-wrap {
-  max-width:760px;
-  margin:28px auto 0;
-  padding:22px;
-  background:#fbf8ef;
-  border:1px solid rgba(153,119,75,.25);
-  box-shadow:0 7px 22px rgba(59,33,21,.07);
-}
-.dress-code-image {
-  display:block;
-  width:min(100%,480px);
+.dress-guide {
+  max-width:1000px;
+  margin:35px auto;
+  width:100%;
   height:auto;
-  max-height:560px;
-  object-fit:contain;
-  margin:0 auto 24px;
-  border:5px solid #fffdf8;
-  box-shadow:0 4px 14px rgba(59,33,21,.10);
+  display:block;
+  border:8px solid #fffaf0;
+  box-shadow:0 10px 30px #3b211522;
 }
-.dress-group {
-  padding:20px 8px;
-  border-bottom:1px solid rgba(121,92,65,.18);
-}
-.dress-group:last-of-type {border-bottom:0}
-.dress-group h3 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(19px,2.8vw,25px);
-  font-weight:400;
-  margin-bottom:16px;
-  color:#39201b;
-}
-.dress-swatches {
+/* Compact two-column color palette below the original dress-code image */
+.palette {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(105px,1fr));
-  gap:16px 12px;
-  max-width:720px;
-  margin:0 auto 14px;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  justify-content:center;
+  gap:12px 18px;
+  width:min(100%, 520px);
+  margin:22px auto;
 }
-.dress-swatch-item {min-width:0;text-align:center}
-.dress-swatch {
-  width:52px;
-  height:52px;
-  margin:0 auto 8px;
+.palette > div {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  min-width:0;
+  padding:7px 10px;
+  text-align:left;
+  border:1px solid rgba(91, 55, 43, .16);
+  background:rgba(255,250,240,.48);
+}
+.swatch {
+  flex:0 0 30px;
+  width:30px;
+  height:30px;
   border-radius:50%;
   border:2px solid #fff;
-  box-shadow:0 2px 6px rgba(0,0,0,.12);
+  box-shadow:0 2px 8px #0002;
 }
-.dress-swatch-label {
-  font-family:'Playfair Display',serif;
-  font-size:12px;
-  line-height:1.3;
-  color:#39201b;
-}
-.dress-description {
-  max-width:720px;
-  margin:8px auto 0;
-  font-size:15px;
-  line-height:1.5;
-  color:#60483b;
-}
-.dress-description strong {color:#39201b}
-.dress-reminder {
-  max-width:700px;
-  margin:22px auto 3px;
-  padding:17px 12px 0;
-  border-top:1px solid #c9b99f;
-  color:#39201b;
-  font-family:'Playfair Display',serif;
-  font-size:16px;
-  font-style:italic;
-  line-height:1.5;
-}
-.dress-reminder span {
-  display:block;
-  color:#80514a;
-  margin-top:5px;
+.swatch-label {
+  font-size:11px;
+  line-height:1.25;
+  margin:0;
+  letter-spacing:.5px;
 }
 
 /* GIFT GUIDE */
@@ -818,11 +735,26 @@ footer {
     font-size:9px;
     max-width:180px;
   }
-  .featured-moment {margin:30px auto 48px;padding:9px}
-  .featured-moment img {max-height:520px}
-  .gallery-grid {grid-template-columns:1fr;max-width:430px;gap:20px}
-  .flip-card {height:430px}
-  .flip-card-back {padding:28px 24px}
+  .story-layout {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+  .story-text {font-size:19px}
+  .story-photos img {height:200px}
+  .featured-portrait {
+    margin:45px auto 10px;
+    padding:9px;
+  }
+  .featured-portrait img {max-height:650px}
+  .featured-caption {padding:19px 8px 14px}
+  .featured-caption p:last-child {
+    font-size:10px;
+    letter-spacing:3px;
+  }
+  .gallery-grid {
+    grid-template-columns:1fr 1fr;
+  }
+  .gallery-grid img {height:220px}
   .venue-grid {grid-template-columns:1fr}
   .venue-card img {height:230px}
   .couple-parents {gap:15px}
@@ -832,15 +764,11 @@ footer {
   .role-list {gap:20px 10px}
   .role-list p {font-size:14px}
   .gift-copy,.final-copy {font-size:20px}
-  #gallery,#entourage {padding:75px 6%}
-  #dress-code {padding:55px 4%}
-  .dress-guide-wrap {padding:15px 10px}
-  .dress-swatches {grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 7px}
-  .dress-code-image {width:min(100%,360px);margin-bottom:18px}
-  .dress-description {font-size:13px;padding:0 5px}
+  #story,#entourage {padding:75px 6%}
 }
 @media(max-width:390px) {
-  .flip-card {height:390px}
+  .gallery-grid {grid-template-columns:1fr}
+  .gallery-grid img {height:300px}
   .cover-name {letter-spacing:7px}
   .countdown {
     padding:25px 8px;
@@ -884,69 +812,56 @@ footer {
     <h1 class="cover-name">KENNETH</h1>
     <p class="script cover-and">and</p>
     <h1 class="cover-name">JEAZELLE</h1>
-    <p class="cover-date">MAY 30, 2027</p>
+    <p class="cover-date">MAY 30, 2027 · 3:00 PM</p>
   </div>
 </section>
 
-<!-- OUR MOMENTS -->
-<section id="gallery">
-  <p class="eyebrow">A collection of memories</p>
-  <h2 class="section-title reveal">OUR MOMENTS</h2>
-  <div class="ornament">✧</div>
-  <p class="moments-intro reveal">Every picture holds a memory, and every memory is part of the love story that brought us here. Tap each photograph to read its story.</p>
+<!-- OUR STORY -->
+<section id="story">
+  <div class="story-heading">OUR<br>STORY</div>
 
-  <div class="featured-moment reveal">
+  <div class="story-layout">
+    <div class="story-text reveal">
+      <p>Some of the best things in life happen when we least expect them.</p>
+
+      <p>Our story began in 2024, in a place far from home — Taiwan. Through common friends, two strangers met, not knowing that this simple encounter would change their lives.</p>
+
+      <p>There was no grand plan, no expectation, and no idea that love was just around the corner. But through time, conversations, and shared moments, something beautiful began to grow.</p>
+
+      <p>What started as an unexpected meeting became a meaningful connection, and eventually, a love we are choosing to cherish forever.</p>
+
+      <p><em>Because sometimes, the love we never planned becomes the love we prayed for.</em></p>
+    </div>
+
+    <div class="story-photos reveal">
+      <img src="taiwan.jpeg" alt="Kenneth and Jeazelle together in Taiwan">
+      <img src="couple-burgundy.jpeg" alt="Kenneth and Jeazelle">
+      <img src="couple-travel.jpeg" alt="Kenneth and Jeazelle traveling">
+    </div>
+  </div>
+
+  <!-- NEW FEATURED PHOTO -->
+  <div class="featured-portrait reveal">
     <img src="couple-flowers.jpeg"
-         alt="Kenneth and Jeazelle together with their bouquet of red roses"
+         alt="Kenneth and Jeazelle holding a bouquet of red roses"
          loading="lazy">
     <div class="featured-caption">
       <p class="script">A love worth celebrating</p>
       <p>KENNETH & JEAZELLE</p>
     </div>
   </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section id="gallery">
+  <p class="eyebrow">A collection of memories</p>
+  <h2 class="section-title reveal">OUR MOMENTS</h2>
+  <div class="ornament">✧</div>
 
   <div class="gallery-grid">
-    <button class="flip-card reveal" type="button" aria-pressed="false" aria-label="Flip photo to read The Beginning story">
-      <span class="flip-card-inner">
-        <span class="flip-card-front">
-          <img src="taiwan.jpeg" alt="Kenneth and Jeazelle together in Taiwan" loading="lazy">
-        </span>
-        <span class="flip-card-back">
-          <span class="moment-number">Memory No. 01</span>
-          <h3>The Beginning</h3>
-          <p>Our story began in 2024, in a place far from home — Taiwan. Through common friends, two strangers met, not knowing that this simple encounter would change their lives.</p>
-          <span class="flip-hint">TAP TO SEE THE PHOTO</span>
-        </span>
-      </span>
-    </button>
-
-    <button class="flip-card reveal" type="button" aria-pressed="false" aria-label="Flip photo to read Growing Together story">
-      <span class="flip-card-inner">
-        <span class="flip-card-front">
-          <img src="couple-travel.jpeg" alt="Kenneth and Jeazelle traveling together" loading="lazy">
-        </span>
-        <span class="flip-card-back">
-          <span class="moment-number">Memory No. 02</span>
-          <h3>Growing Together</h3>
-          <p>There was no grand plan, no expectation, and no idea that love was just around the corner. Through time, conversations, and shared moments, something beautiful began to grow.</p>
-          <span class="flip-hint">TAP TO SEE THE PHOTO</span>
-        </span>
-      </span>
-    </button>
-
-    <button class="flip-card reveal" type="button" aria-pressed="false" aria-label="Flip photo to read A Love to Cherish story">
-      <span class="flip-card-inner">
-        <span class="flip-card-front">
-          <img src="couple-burgundy.jpeg" alt="Kenneth and Jeazelle in burgundy formal attire" loading="lazy">
-        </span>
-        <span class="flip-card-back">
-          <span class="moment-number">Memory No. 03</span>
-          <h3>A Love to Cherish</h3>
-          <p>What started as an unexpected meeting became a meaningful connection, and eventually, a love we are choosing to cherish forever. Because sometimes, the love we never planned becomes the love we prayed for.</p>
-          <span class="flip-hint">TAP TO SEE THE PHOTO</span>
-        </span>
-      </span>
-    </button>
+    <img src="couple-burgundy.jpeg" alt="Couple portrait">
+    <img src="taiwan.jpeg" alt="Taiwan memory">
+    <img src="couple-travel.jpeg" alt="Travel memory">
   </div>
 </section>
 
@@ -955,13 +870,16 @@ footer {
   <div class="date-frame reveal">
     <p class="eyebrow gold">SAVE THE DATE</p>
     <p class="eyebrow" style="margin-top:35px">SUNDAY</p>
+
     <div class="date-number">
       <span>05</span>
       <span>30</span>
       <span>27</span>
     </div>
+
     <p class="eyebrow">AT THREE O'CLOCK<br>IN THE AFTERNOON</p>
     <div class="ornament">✧</div>
+
     <p class="date-location">
       K &nbsp; | &nbsp; J<br>
       SAINTS PETER AND<br>
@@ -973,6 +891,7 @@ footer {
 
 <!-- VENUES AND COUNTDOWN -->
 <section id="venues">
+  <p class="eyebrow">THE CELEBRATION</p>
   <h2 class="section-title reveal">THE DETAILS</h2>
 
   <div class="venue-grid">
@@ -1002,7 +921,7 @@ footer {
     <div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
   </div>
 
-  <p style="margin-top:20px;letter-spacing:3px">MAY 30, 2027</p>
+  <p style="margin-top:20px;letter-spacing:3px">MAY 30, 2027 AT 3:00 PM</p>
   <p class="script" style="font-size:32px;margin-top:12px">Until we do</p>
 </section>
 
@@ -1039,7 +958,7 @@ footer {
       <p>Mr. Marcos Dioquino</p><p>Mrs. Sandra Bartolome</p>
       <p>Mr. Marlon Apon</p><p>Mrs. Gloria Apon</p>
       <p>Engr. Gary Anthony Rosales</p><p>Mrs. Marieta Catipan</p>
-      <p>Engr. David Palaganas</p><p>Mrs. Maria Kathleen De Claro Pisigan</p>
+      <p>Engr. David Palaganas</p><p>Mrs. Maria Kathleen De Claro Pesigan</p>
       <p>Atty. Wilson Vinoya</p><p>Mrs. Marites Abdon Ridderström</p>
       <p>Mr. Rhomar Acuzar</p><p>Mrs. Marlin Abdon Acuzar</p>
       <p>Mr. Emiel Peter Hernandez</p><p>Mrs. Lorelie Hernandez</p>
@@ -1058,15 +977,15 @@ footer {
     <div class="role-list">
       <p>Ms. Pauline Abdon Ilagan<br>Ms. Glory Ann Hortaliza<br>Ms. Irah Almedilla<strong>Bridesmaids</strong></p>
       <p>Mr. Raihann Castro<br>Mr. John Lloyd Jaime<br>Mr. Allan Ursua<strong>Groomsmen</strong></p>
-      <p>Ms. Gilyen Aduca<strong>Ring Bearer</strong></p>
+      <p>Ms. Guyen Aduca<strong>Ring Bearer</strong></p>
       <p>Mr. Mishael Castro<strong>Coin Bearer</strong></p>
       <p>Mr. Kyle Andre Abdon Acuzar<strong>Bible Bearer</strong></p>
     </div>
 
     <p class="small-label" style="margin-top:30px">Flower Girls</p>
     <p style="font-size:18px;line-height:1.8;margin-top:12px">
-      Sky Kierleigh Laygo<br>
-      Priya De Vera<br>
+      Skye Keerleigh Laygo<br>
+      Preya De Vera<br>
       Ava Chandale C. Surio
     </p>
   </div>
@@ -1077,62 +996,23 @@ footer {
   <p class="eyebrow">A guide for our guests</p>
   <h2 class="section-title reveal">WEDDING DRESS CODE</h2>
   <div class="ornament">✧</div>
-  <p class="moments-intro reveal">We would love to see our family and friends celebrate with us in these thoughtfully chosen colors.</p>
 
-  <div class="dress-guide-wrap reveal">
+  <img class="dress-guide" src="dress-code.jpeg"
+       alt="Wedding dress code and attire guide">
 
-    <!-- KEEP THE ORIGINAL DRESS CODE IMAGE -->
-    <img
-      class="dress-code-image"
-      src="dress-code.jpeg"
-      alt="Wedding dress code and attire color guide"
-      loading="lazy"
-    >
+  <p class="small-label">Wedding Guests Color Palette</p>
 
-    <div class="dress-group">
-      <h3>Parents of the Bride & Groom</h3>
-      <div class="dress-swatches">
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#234b32"></div><p class="dress-swatch-label">Dark Greenery</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#555b60"></div><p class="dress-swatch-label">Charcoal Gray</p></div>
-      </div>
-      <p class="dress-description"><strong>Mothers:</strong> Dark greenery formal gowns &nbsp; | &nbsp; <strong>Fathers:</strong> Charcoal gray tailored suits</p>
-    </div>
-
-    <div class="dress-group">
-      <h3>Principal Sponsors (Ninong & Ninang)</h3>
-      <div class="dress-swatches">
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#e9d8b7"></div><p class="dress-swatch-label">Champagne</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#c5a34f"></div><p class="dress-swatch-label">Muted Gold</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#17191a"></div><p class="dress-swatch-label">Classic Black</p></div>
-      </div>
-      <p class="dress-description"><strong>Ninangs:</strong> Champagne or muted gold formal gowns &nbsp; | &nbsp; <strong>Ninongs:</strong> Classic Barong Tagalog with black slacks, or champagne/taupe suits</p>
-    </div>
-
-    <div class="dress-group">
-      <h3>Entourage & Secondary Sponsors</h3>
-      <div class="dress-swatches">
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#64101e"></div><p class="dress-swatch-label">Deep Burgundy</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#fffefa"></div><p class="dress-swatch-label">Crisp White</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#17191a"></div><p class="dress-swatch-label">Classic Black</p></div>
-      </div>
-      <p class="dress-description"><strong>Bridesmaids:</strong> Deep burgundy dresses &nbsp; | &nbsp; <strong>Best Man:</strong> Burgundy suit with black slacks<br><strong>Groomsmen & Male Sponsors:</strong> White polo, burgundy vest, and black slacks</p>
-    </div>
-
-    <div class="dress-group">
-      <h3>Wedding Guests (Semi-Casual to Casual)</h3>
-      <div class="dress-swatches">
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#d9a4a3"></div><p class="dress-swatch-label">Dusty Rose</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#aa898d"></div><p class="dress-swatch-label">Muted Mauve</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#a65d70"></div><p class="dress-swatch-label">Soft Berry</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#b78f75"></div><p class="dress-swatch-label">Warm Mocha</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#c9b9a8"></div><p class="dress-swatch-label">Soft Taupe</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#555b60"></div><p class="dress-swatch-label">Charcoal Gray</p></div>
-      </div>
-      <p class="dress-description"><strong>Ladies:</strong> Midi/maxi dresses or a dressy blouse with tailored trousers or a skirt.<br><strong>Gentlemen:</strong> Button-down shirt, polo, or short-sleeve Barong with slacks or chinos. Please avoid shorts, denim, and slippers.</p>
-    </div>
-
-    <p class="dress-reminder">Kindly reserve ivory/white for the bride and a classic black suit for the groom.<span>Deep burgundy and dark greenery are reserved for the entourage.</span></p>
+  <div class="palette">
+    <div><div class="swatch" style="background:#b58b83"></div><p class="swatch-label">Dusty Rose</p></div>
+    <div><div class="swatch" style="background:#b59a9c"></div><p class="swatch-label">Muted Mauve</p></div>
+    <div><div class="swatch" style="background:#a87c80"></div><p class="swatch-label">Soft Berry</p></div>
+    <div><div class="swatch" style="background:#ead9b8"></div><p class="swatch-label">Champagne</p></div>
+    <div><div class="swatch" style="background:#f1e9dc"></div><p class="swatch-label">Ivory</p></div>
   </div>
+
+  <p style="font-style:italic;font-size:18px;margin-top:25px">
+    Kindly reserve ivory/white for the bride and a classic black suit for the groom.
+  </p>
 </section>
 
 <!-- GIFT GUIDE -->
@@ -1172,7 +1052,7 @@ footer {
 
   <form class="rsvp-form"
         id="wedding-rsvp"
-        action="https://script.google.com/macros/s/AKfycbybIzHNoATJSybBPXU7-Pkz7FGC5QP-XcoYKYaVac33wFg6vCzhm0fpdL7hhG3Bb-Mv/exec"
+        action="YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL"
         method="POST"
         target="rsvp-frame"
         onsubmit="submitRSVP(event)">
@@ -1211,38 +1091,15 @@ footer {
       </label>
     </div>
 
-    <!-- NO PLUS ONE POLICY -->
-    <div class="form-card">
-      <label style="color:var(--gold);font-family:'Playfair Display',serif;font-size:21px;">
-        Q. Can I bring a plus one?
-      </label>
-      <p style="font-size:17px;line-height:1.6;color:#f1e3ce;">
-        To keep our celebration intimate, we are only able to accommodate
-        the guest listed on the invitation, so we kindly ask that no
-        additional plus-ones be brought.
-      </p>
-    </div>
-
-    <!-- MESSAGE TO THE COUPLE -->
-    <div class="form-card">
-      <label for="guest-message">
-        Message to the Couple
-      </label>
-      <textarea id="guest-message"
-                name="message"
-                placeholder="Leave us a message, wish, or greeting..."></textarea>
-    </div>
-
     <div style="text-align:center;margin-top:20px">
-      <button type="submit" class="submit-btn" id="submit-btn">
-        SUBMIT RSVP
-      </button>
+      <button type="submit" class="submit-btn" id="submit-btn">SUBMIT RSVP</button>
       <p id="form-message" role="status" aria-live="polite"></p>
     </div>
   </form>
 
   <iframe name="rsvp-frame" id="rsvp-frame" title="RSVP submission"></iframe>
 </section>
+
 <footer>
   KENNETH & JEAZELLE · MAY 30, 2027
   <p style="margin-top:12px;font-size:10px">HERE BEGINS OUR FOREVER</p>
@@ -1276,14 +1133,6 @@ const observer = new IntersectionObserver(entries => {
 }, {threshold:0.12});
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-// OUR MOMENTS - FLIP PHOTO CARDS
-document.querySelectorAll('.flip-card').forEach(card => {
-  card.addEventListener('click', () => {
-    const flipped = card.classList.toggle('is-flipped');
-    card.setAttribute('aria-pressed', String(flipped));
-  });
-});
 
 // COUNTDOWN
 const weddingDate = new Date('2027-05-30T15:00:00+08:00').getTime();
