@@ -523,89 +523,125 @@ section {position:relative;overflow:hidden}
   letter-spacing:2px;
 }
 
-/* MINIMALIST DRESS CODE */
+/* WEDDING DRESS CODE — REFERENCE LAYOUT */
 #dress-code {
-  padding:65px 5%;
+  padding:38px 4% 55px;
   background:#eee8dc;
   text-align:center;
   background-image:radial-gradient(#c5b49a .35px,transparent .35px);
   background-size:8px 8px;
 }
 .dress-guide-wrap {
-  max-width:760px;
-  margin:28px auto 0;
-  padding:22px;
-  background:#fbf8ef;
-  border:1px solid rgba(153,119,75,.25);
-  box-shadow:0 7px 22px rgba(59,33,21,.07);
+  width:min(100%,980px);
+  margin:22px auto 0;
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
 }
 .dress-code-image {
   display:block;
-  width:min(100%,480px);
+  width:100%;
+  max-width:980px;
   height:auto;
-  max-height:560px;
+  max-height:none;
   object-fit:contain;
-  margin:0 auto 24px;
-  border:5px solid #fffdf8;
-  box-shadow:0 4px 14px rgba(59,33,21,.10);
+  margin:0 auto 0;
+  border:0;
+  box-shadow:none;
+}
+.dress-panels {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  align-items:stretch;
+  text-align:center;
+  background:#f8f4e9;
+  border:1px solid rgba(153,119,75,.18);
+  box-shadow:0 7px 22px rgba(59,33,21,.07);
+}
+.dress-panel {
+  min-width:0;
+  padding:30px 22px 24px;
+}
+.dress-panel + .dress-panel {
+  border-left:1px solid rgba(121,92,65,.15);
+}
+.dress-panel-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(20px,2.5vw,27px);
+  font-weight:400;
+  line-height:1.25;
+  color:#39201b;
+  margin-bottom:18px;
+}
+.dress-flourish {
+  color:#7d8972;
+  font-size:25px;
+  letter-spacing:5px;
+  line-height:1;
+  margin:0 auto 20px;
 }
 .dress-group {
-  padding:20px 8px;
+  padding:12px 0 18px;
   border-bottom:1px solid rgba(121,92,65,.18);
 }
-.dress-group:last-of-type {border-bottom:0}
+.dress-group:last-child {border-bottom:0;padding-bottom:2px}
 .dress-group h3 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(19px,2.8vw,25px);
-  font-weight:400;
-  margin-bottom:16px;
-  color:#39201b;
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.35;
+  text-transform:uppercase;
+  margin-bottom:12px;
+  color:#28231f;
 }
 .dress-swatches {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(105px,1fr));
-  gap:16px 12px;
-  max-width:720px;
-  margin:0 auto 14px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px 8px;
+  max-width:470px;
+  margin:0 auto 10px;
 }
 .dress-swatch-item {min-width:0;text-align:center}
 .dress-swatch {
-  width:52px;
-  height:52px;
-  margin:0 auto 8px;
+  width:26px;
+  height:26px;
+  margin:0 auto 6px;
   border-radius:50%;
-  border:2px solid #fff;
-  box-shadow:0 2px 6px rgba(0,0,0,.12);
+  border:1px solid rgba(60,45,35,.14);
+  box-shadow:0 1px 3px rgba(0,0,0,.10);
 }
 .dress-swatch-label {
-  font-family:'Playfair Display',serif;
-  font-size:12px;
-  line-height:1.3;
-  color:#39201b;
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  line-height:1.25;
+  text-transform:uppercase;
+  color:#28231f;
 }
 .dress-description {
-  max-width:720px;
-  margin:8px auto 0;
-  font-size:15px;
-  line-height:1.5;
-  color:#60483b;
+  max-width:470px;
+  margin:6px auto 0;
+  font-family:Georgia,serif;
+  font-size:10px;
+  line-height:1.35;
+  color:#51463d;
 }
-.dress-description strong {color:#39201b}
+.dress-description strong {color:#30251f}
 .dress-reminder {
-  max-width:700px;
-  margin:22px auto 3px;
-  padding:17px 12px 0;
-  border-top:1px solid #c9b99f;
+  max-width:800px;
+  margin:15px auto 0;
+  padding:0 12px;
   color:#39201b;
   font-family:'Playfair Display',serif;
-  font-size:16px;
+  font-size:14px;
   font-style:italic;
-  line-height:1.5;
+  line-height:1.35;
 }
 .dress-reminder span {
   display:block;
-  color:#80514a;
-  margin-top:5px;
+  color:#39201b;
+  margin-top:2px;
 }
 
 /* GIFT GUIDE */
@@ -833,11 +869,14 @@ footer {
   .role-list p {font-size:14px}
   .gift-copy,.final-copy {font-size:20px}
   #gallery,#entourage {padding:75px 6%}
-  #dress-code {padding:55px 4%}
-  .dress-guide-wrap {padding:15px 10px}
-  .dress-swatches {grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 7px}
-  .dress-code-image {width:min(100%,360px);margin-bottom:18px}
-  .dress-description {font-size:13px;padding:0 5px}
+  #dress-code {padding:35px 3% 45px}
+  .dress-panels {grid-template-columns:1fr}
+  .dress-panel {padding:24px 15px 20px}
+  .dress-panel + .dress-panel {border-left:0;border-top:1px solid rgba(121,92,65,.15)}
+  .dress-swatches {gap:12px 7px}
+  .dress-code-image {width:100%}
+  .dress-description {font-size:10px;padding:0 4px}
+  .dress-reminder {font-size:13px}
 }
 @media(max-width:390px) {
   .flip-card {height:390px}
@@ -1074,64 +1113,113 @@ footer {
 
 <!-- DRESS CODE -->
 <section id="dress-code">
-  <p class="eyebrow">A guide for our guests</p>
-  <h2 class="section-title reveal">WEDDING DRESS CODE</h2>
-  <div class="ornament">✧</div>
-  <p class="moments-intro reveal">We would love to see our family and friends celebrate with us in these thoughtfully chosen colors.</p>
-
   <div class="dress-guide-wrap reveal">
 
     <!-- KEEP THE ORIGINAL DRESS CODE IMAGE -->
     <img
       class="dress-code-image"
       src="dress-code.jpeg"
-      alt="Wedding dress code and attire color guide"
+      alt="Wedding dress code illustration showing the attire for the wedding party and guests"
       loading="lazy"
     >
 
-    <div class="dress-group">
-      <h3>Parents of the Bride & Groom</h3>
-      <div class="dress-swatches">
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#234b32"></div><p class="dress-swatch-label">Dark Greenery</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#555b60"></div><p class="dress-swatch-label">Charcoal Gray</p></div>
+    <div class="dress-panels">
+
+      <!-- LEFT PANEL -->
+      <div class="dress-panel">
+        <h2 class="dress-panel-title">WEDDING DRESS CODE &amp; ATTIRE GUIDE</h2>
+        <div class="dress-flourish">❧ ❧ ❧</div>
+
+        <div class="dress-group">
+          <h3>Parents of the Bride &amp; Groom</h3>
+          <div class="dress-swatches">
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#234b32"></div>
+              <p class="dress-swatch-label">Dark Greenery</p>
+            </div>
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#555b60"></div>
+              <p class="dress-swatch-label">Charcoal Gray</p>
+            </div>
+          </div>
+          <p class="dress-description"><strong>Mothers:</strong> Dark greenery formal gowns &nbsp; | &nbsp; <strong>Fathers:</strong> Charcoal gray tailored suits</p>
+        </div>
+
+        <div class="dress-group">
+          <h3>Principal Sponsors (Ninong &amp; Ninang)</h3>
+          <div class="dress-swatches">
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#e9d8b7"></div>
+              <p class="dress-swatch-label">Champagne</p>
+            </div>
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#c5a34f"></div>
+              <p class="dress-swatch-label">Muted Gold</p>
+            </div>
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#17191a"></div>
+              <p class="dress-swatch-label">Classic Black</p>
+            </div>
+          </div>
+          <p class="dress-description"><strong>Ninangs:</strong> Champagne or muted gold formal gowns &nbsp; | &nbsp; <strong>Ninongs:</strong> Classic Barong Tagalog with black slacks or champagne/taupe suits</p>
+        </div>
       </div>
-      <p class="dress-description"><strong>Mothers:</strong> Dark greenery formal gowns &nbsp; | &nbsp; <strong>Fathers:</strong> Charcoal gray tailored suits</p>
+
+      <!-- RIGHT PANEL -->
+      <div class="dress-panel">
+        <div class="dress-group">
+          <h3>Entourage &amp; Secondary Sponsors</h3>
+          <div class="dress-swatches">
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#64101e"></div>
+              <p class="dress-swatch-label">Deep Burgundy</p>
+            </div>
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#fffefa"></div>
+              <p class="dress-swatch-label">Crisp White</p>
+            </div>
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#17191a"></div>
+              <p class="dress-swatch-label">Classic Black</p>
+            </div>
+          </div>
+          <p class="dress-description"><strong>Bridesmaids:</strong> Deep burgundy dresses &nbsp; | &nbsp; <strong>Best Man:</strong> Burgundy suit with black slacks<br><strong>Groomsmen &amp; Male Sponsors:</strong> White polo, burgundy vest &amp; black slacks</p>
+        </div>
+
+        <div class="dress-group">
+          <h3>Wedding Guests (Semi-Casual to Casual)</h3>
+          <div class="dress-swatches">
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#d9a4a3"></div>
+              <p class="dress-swatch-label">Dusty Rose</p>
+            </div>
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#aa898d"></div>
+              <p class="dress-swatch-label">Muted Mauve</p>
+            </div>
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#a65d70"></div>
+              <p class="dress-swatch-label">Soft Berry</p>
+            </div>
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#b78f75"></div>
+              <p class="dress-swatch-label">Warm Mocha</p>
+            </div>
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#c9b9a8"></div>
+              <p class="dress-swatch-label">Soft Taupe</p>
+            </div>
+            <div class="dress-swatch-item">
+              <div class="dress-swatch" style="background:#555b60"></div>
+              <p class="dress-swatch-label">Charcoal Gray</p>
+            </div>
+          </div>
+          <p class="dress-description"><strong>Ladies:</strong> Midi/maxi dresses or dressy blouse &amp; tailored trousers/skirt.<br><strong>Gentlemen:</strong> Button-down shirt, polo, or short-sleeve Barong with slacks or chinos (No shorts, denim, or slippers).</p>
+        </div>
+      </div>
     </div>
 
-    <div class="dress-group">
-      <h3>Principal Sponsors (Ninong & Ninang)</h3>
-      <div class="dress-swatches">
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#e9d8b7"></div><p class="dress-swatch-label">Champagne</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#c5a34f"></div><p class="dress-swatch-label">Muted Gold</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#17191a"></div><p class="dress-swatch-label">Classic Black</p></div>
-      </div>
-      <p class="dress-description"><strong>Ninangs:</strong> Champagne or muted gold formal gowns &nbsp; | &nbsp; <strong>Ninongs:</strong> Classic Barong Tagalog with black slacks, or champagne/taupe suits</p>
-    </div>
-
-    <div class="dress-group">
-      <h3>Entourage & Secondary Sponsors</h3>
-      <div class="dress-swatches">
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#64101e"></div><p class="dress-swatch-label">Deep Burgundy</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#fffefa"></div><p class="dress-swatch-label">Crisp White</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#17191a"></div><p class="dress-swatch-label">Classic Black</p></div>
-      </div>
-      <p class="dress-description"><strong>Bridesmaids:</strong> Deep burgundy dresses &nbsp; | &nbsp; <strong>Best Man:</strong> Burgundy suit with black slacks<br><strong>Groomsmen & Male Sponsors:</strong> White polo, burgundy vest, and black slacks</p>
-    </div>
-
-    <div class="dress-group">
-      <h3>Wedding Guests (Semi-Casual to Casual)</h3>
-      <div class="dress-swatches">
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#d9a4a3"></div><p class="dress-swatch-label">Dusty Rose</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#aa898d"></div><p class="dress-swatch-label">Muted Mauve</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#a65d70"></div><p class="dress-swatch-label">Soft Berry</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#b78f75"></div><p class="dress-swatch-label">Warm Mocha</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#c9b9a8"></div><p class="dress-swatch-label">Soft Taupe</p></div>
-        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#555b60"></div><p class="dress-swatch-label">Charcoal Gray</p></div>
-      </div>
-      <p class="dress-description"><strong>Ladies:</strong> Midi/maxi dresses or a dressy blouse with tailored trousers or a skirt.<br><strong>Gentlemen:</strong> Button-down shirt, polo, or short-sleeve Barong with slacks or chinos. Please avoid shorts, denim, and slippers.</p>
-    </div>
-
-    <p class="dress-reminder">Kindly reserve ivory/white for the bride and a classic black suit for the groom.<span>Deep burgundy and dark greenery are reserved for the entourage.</span></p>
+    <p class="dress-reminder">Kindly reserve ivory/white for the bride and a classic black suit for the groom.<span>Deep burgundy, and dark greenery for the entourage.</span></p>
   </div>
 </section>
 
