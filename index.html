@@ -332,14 +332,8 @@ section {position:relative;overflow:hidden}
   transition:transform .85s cubic-bezier(.2,.75,.25,1);
   box-shadow:0 9px 25px rgba(59,33,21,.13);
 }
-
-.flip-card-front {
-  display:block;
-}
-
-.flip-card-back {
-  display:flex;
-}
+.flip-card-front {display:block}
+.flip-card-back {display:flex}
 .flip-card.is-flipped .flip-card-inner {transform:rotateY(180deg)}
 .flip-card:focus-visible {outline:2px solid var(--wine);outline-offset:5px}
 .flip-card-front,.flip-card-back {
@@ -531,34 +525,82 @@ section {position:relative;overflow:hidden}
 
 /* DRESS CODE */
 #dress-code {
-  padding:85px 5%;
-  background:#eee5d6;
+  padding:90px 5%;
+  background:#eee8dc;
   text-align:center;
+  background-image:radial-gradient(#c5b49a .45px,transparent .45px);
+  background-size:8px 8px;
 }
-.dress-guide {
-  max-width:1000px;
-  margin:35px auto;
-  width:100%;
-  height:auto;
-  display:block;
-  border:8px solid #fffaf0;
-  box-shadow:0 10px 30px #3b211522;
+.dress-guide-wrap {
+  max-width:1120px;
+  margin:38px auto 0;
+  padding:clamp(20px,4vw,48px);
+  background:#fbf8ef;
+  border:1px solid rgba(153,119,75,.35);
+  box-shadow:0 14px 38px rgba(59,33,21,.12);
 }
-.palette {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:25px;
-  margin:30px auto;
+.dress-group {
+  padding:25px 10px 30px;
+  border-bottom:1px solid rgba(121,92,65,.24);
 }
-.swatch {
-  width:65px;
-  height:65px;
+.dress-group:last-of-type {border-bottom:0}
+.dress-group h3 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(21px,3vw,29px);
+  font-weight:400;
+  letter-spacing:1px;
+  margin-bottom:22px;
+  color:#39201b;
+}
+.dress-swatches {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+  gap:22px 18px;
+  max-width:900px;
+  margin:0 auto 20px;
+}
+.dress-swatch-item {min-width:0;text-align:center}
+.dress-swatch {
+  width:clamp(58px,8vw,78px);
+  height:clamp(58px,8vw,78px);
+  margin:0 auto 10px;
   border-radius:50%;
   border:3px solid #fff;
-  box-shadow:0 2px 8px #0002;
+  box-shadow:0 2px 9px rgba(0,0,0,.16),inset 0 0 0 1px rgba(0,0,0,.06);
 }
-.swatch-label {font-size:13px;margin-top:8px}
+.dress-swatch-label {
+  font-family:'Playfair Display',serif;
+  font-size:14px;
+  line-height:1.3;
+  color:#39201b;
+}
+.dress-description {
+  max-width:900px;
+  margin:10px auto 0;
+  font-size:16px;
+  line-height:1.55;
+  color:#60483b;
+}
+.dress-description strong {color:#39201b}
+.dress-reminder {
+  max-width:850px;
+  margin:30px auto 5px;
+  padding:20px 18px;
+  border-top:1px solid #c9b99f;
+  color:#39201b;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(17px,2.5vw,21px);
+  font-style:italic;
+  line-height:1.55;
+}
+.dress-reminder span {display:block;color:#80514a;margin-top:5px}
+@media(max-width:600px) {
+  #dress-code {padding:70px 4%}
+  .dress-guide-wrap {padding:14px 10px}
+  .dress-group {padding:22px 4px 25px}
+  .dress-swatches {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}
+  .dress-description {font-size:14px;padding:0 8px}
+}
 
 /* GIFT GUIDE */
 #gift {
@@ -1029,23 +1071,53 @@ footer {
   <p class="eyebrow">A guide for our guests</p>
   <h2 class="section-title reveal">WEDDING DRESS CODE</h2>
   <div class="ornament">✧</div>
+  <p class="moments-intro reveal">We would love to see our family and friends celebrate with us in these thoughtfully chosen colors.</p>
 
-  <img class="dress-guide" src="dress-code.jpeg"
-       alt="Wedding dress code and attire guide">
+  <div class="dress-guide-wrap reveal">
+    <div class="dress-group">
+      <h3>Parents of the Bride & Groom</h3>
+      <div class="dress-swatches">
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#234b32"></div><p class="dress-swatch-label">Dark Greenery</p></div>
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#555b60"></div><p class="dress-swatch-label">Charcoal Gray</p></div>
+      </div>
+      <p class="dress-description"><strong>Mothers:</strong> Dark greenery formal gowns &nbsp; | &nbsp; <strong>Fathers:</strong> Charcoal gray tailored suits</p>
+    </div>
 
-  <p class="small-label">Wedding Guests Color Palette</p>
+    <div class="dress-group">
+      <h3>Principal Sponsors (Ninong & Ninang)</h3>
+      <div class="dress-swatches">
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#e9d8b7"></div><p class="dress-swatch-label">Champagne</p></div>
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#c5a34f"></div><p class="dress-swatch-label">Muted Gold</p></div>
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#17191a"></div><p class="dress-swatch-label">Classic Black</p></div>
+      </div>
+      <p class="dress-description"><strong>Ninangs:</strong> Champagne or muted gold formal gowns &nbsp; | &nbsp; <strong>Ninongs:</strong> Classic Barong Tagalog with black slacks, or champagne/taupe suits</p>
+    </div>
 
-  <div class="palette">
-    <div><div class="swatch" style="background:#b58b83"></div><p class="swatch-label">Dusty Rose</p></div>
-    <div><div class="swatch" style="background:#b59a9c"></div><p class="swatch-label">Muted Mauve</p></div>
-    <div><div class="swatch" style="background:#a87c80"></div><p class="swatch-label">Soft Berry</p></div>
-    <div><div class="swatch" style="background:#ead9b8"></div><p class="swatch-label">Champagne</p></div>
-    <div><div class="swatch" style="background:#f1e9dc"></div><p class="swatch-label">Ivory</p></div>
+    <div class="dress-group">
+      <h3>Entourage & Secondary Sponsors</h3>
+      <div class="dress-swatches">
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#64101e"></div><p class="dress-swatch-label">Deep Burgundy</p></div>
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#fffefa"></div><p class="dress-swatch-label">Crisp White</p></div>
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#17191a"></div><p class="dress-swatch-label">Classic Black</p></div>
+      </div>
+      <p class="dress-description"><strong>Bridesmaids:</strong> Deep burgundy dresses &nbsp; | &nbsp; <strong>Best Man:</strong> Burgundy suit with black slacks<br><strong>Groomsmen & Male Sponsors:</strong> White polo, burgundy vest, and black slacks</p>
+    </div>
+
+    <div class="dress-group">
+      <h3>Wedding Guests (Semi-Casual to Casual)</h3>
+      <div class="dress-swatches">
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#d9a4a3"></div><p class="dress-swatch-label">Dusty Rose</p></div>
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#aa898d"></div><p class="dress-swatch-label">Muted Mauve</p></div>
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#a65d70"></div><p class="dress-swatch-label">Soft Berry</p></div>
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#b78f75"></div><p class="dress-swatch-label">Warm Mocha</p></div>
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#c9b9a8"></div><p class="dress-swatch-label">Soft Taupe</p></div>
+        <div class="dress-swatch-item"><div class="dress-swatch" style="background:#555b60"></div><p class="dress-swatch-label">Charcoal Gray</p></div>
+      </div>
+      <p class="dress-description"><strong>Ladies:</strong> Midi/maxi dresses or a dressy blouse with tailored trousers or a skirt.<br><strong>Gentlemen:</strong> Button-down shirt, polo, or short-sleeve Barong with slacks or chinos. Please avoid shorts, denim, and slippers.</p>
+    </div>
+
+    <p class="dress-reminder">Kindly reserve ivory/white for the bride and a classic black suit for the groom.<span>Deep burgundy and dark greenery are reserved for the entourage.</span></p>
   </div>
-
-  <p style="font-style:italic;font-size:18px;margin-top:25px">
-    Kindly reserve ivory/white for the bride and a classic black suit for the groom.
-  </p>
 </section>
 
 <!-- GIFT GUIDE -->
