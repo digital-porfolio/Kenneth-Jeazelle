@@ -474,53 +474,148 @@ section {position:relative;overflow:hidden}
 }
 .time-unit span {letter-spacing:3px;font-size:11px}
 
-/* ENTOURAGE */
+/* ENTOURAGE — ELEGANT INVITATION LAYOUT */
 #entourage {
-  padding:100px 7%;
+  padding:85px 6%;
   text-align:center;
-  background:var(--ivory);
-  background-image:radial-gradient(#c5b49a .5px,transparent .5px);
-  background-size:8px 8px;
+  background:#f8f5ed;
+  color:#34221d;
+  background-image:radial-gradient(rgba(150,125,92,.16) .45px,transparent .45px);
+  background-size:7px 7px;
 }
-.entourage-inner {max-width:950px;margin:auto}
+.entourage-inner {
+  max-width:900px;
+  margin:0 auto;
+}
 .couple-parents {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:35px;
-  margin:40px auto;
+  max-width:760px;
+  margin:38px auto 42px;
 }
 .person-block h3 {
-  font-family:'Playfair Display',serif;
-  font-size:30px;
+  font-family:'Great Vibes',cursive;
+  font-size:34px;
   font-weight:400;
+  color:#5a302b;
+  margin-bottom:8px;
 }
-.person-block p {font-size:18px;line-height:1.5}
+.person-block strong {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  margin:7px 0;
+}
+.person-block p {
+  font-size:16px;
+  line-height:1.55;
+}
 .sponsor-title {
   font-family:'Great Vibes',cursive;
-  font-size:39px;
-  margin:35px 0 10px;
+  font-size:38px;
+  font-weight:400;
+  color:#5a302b;
+  margin:34px 0 13px;
 }
 .sponsor-list {
   display:grid;
   grid-template-columns:1fr 1fr;
-  max-width:750px;
+  column-gap:34px;
+  row-gap:5px;
+  max-width:760px;
   margin:0 auto;
-  gap:8px 30px;
 }
-.sponsor-list p {font-size:16px;line-height:1.5}
-.role-list {
+.sponsor-list p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;
+  line-height:1.35;
+  letter-spacing:.65px;
+  text-transform:uppercase;
+}
+.entourage-pair {
   display:grid;
   grid-template-columns:1fr 1fr;
-  max-width:750px;
-  margin:35px auto;
-  gap:25px;
+  gap:28px;
+  max-width:760px;
+  margin:25px auto 0;
 }
-.role-list p {font-size:17px;line-height:1.5}
-.role-list strong {
-  display:block;
+.entourage-role {
+  min-width:0;
+}
+.entourage-role h3 {
+  font-family:'Great Vibes',cursive;
+  font-size:31px;
+  font-weight:400;
+  color:#5a302b;
+  margin-bottom:5px;
+}
+.entourage-role p {
+  font-size:15px;
+  line-height:1.45;
+  letter-spacing:.55px;
   text-transform:uppercase;
-  font-size:13px;
-  letter-spacing:2px;
+}
+.entourage-role .role-name {
+  margin-bottom:3px;
+}
+.entourage-secondary-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px 28px;
+  max-width:760px;
+  margin:0 auto;
+}
+.entourage-bearers {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  max-width:850px;
+  margin:30px auto 0;
+}
+.entourage-bearers .entourage-role h3 {
+  font-size:29px;
+}
+.entourage-flower-girls {
+  margin:28px auto 0;
+}
+.entourage-flower-girls h3 {
+  font-family:'Great Vibes',cursive;
+  font-size:34px;
+  font-weight:400;
+  color:#5a302b;
+  margin-bottom:5px;
+}
+.entourage-flower-girls p {
+  font-size:15px;
+  line-height:1.55;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+}
+@media(max-width:700px) {
+  #entourage {padding:70px 5%}
+  .couple-parents {gap:16px}
+  .person-block h3 {font-size:29px}
+  .person-block strong {font-size:13px;letter-spacing:.7px}
+  .person-block p {font-size:13px}
+  .sponsor-list {column-gap:12px;row-gap:5px}
+  .sponsor-list p {font-size:11px;letter-spacing:.2px}
+  .entourage-pair {gap:16px;margin-top:22px}
+  .entourage-role h3 {font-size:27px}
+  .entourage-role p {font-size:12px;letter-spacing:.2px}
+  .entourage-secondary-grid {gap:18px 14px}
+  .entourage-bearers {gap:8px;margin-top:25px}
+  .entourage-bearers .entourage-role h3 {font-size:23px}
+  .entourage-bearers .entourage-role p {font-size:10px}
+  .entourage-flower-girls h3 {font-size:30px}
+  .entourage-flower-girls p {font-size:12px}
+}
+@media(max-width:390px) {
+  .sponsor-list p {font-size:10px}
+  .entourage-role p {font-size:11px}
+  .entourage-bearers .entourage-role h3 {font-size:20px}
 }
 
 /* WEDDING DRESS CODE — REFERENCE LAYOUT */
@@ -1073,14 +1168,14 @@ footer {
 
     <div class="couple-parents">
       <div class="person-block reveal">
-        <h3><span class="script">The</span> Groom</h3>
+        <h3>The Groom</h3>
         <strong>KENNETH ALMEDILLA</strong>
         <p><em>With his Parents</em></p>
         <p>Mr. Leoncio Garcia Almedilla<br>Mrs. Melba Loresco Almedilla</p>
       </div>
 
       <div class="person-block reveal">
-        <h3><span class="script">The</span> Bride</h3>
+        <h3>The Bride</h3>
         <strong>JEAZELLE ANN ABDON</strong>
         <p><em>With her Parents</em></p>
         <p>Mr. Eduardo Yungco Abdon<br>Mrs. Marites Anilao Abdon</p>
@@ -1105,29 +1200,63 @@ footer {
       <p>Mr. Beltran Gallardo</p><p>Mrs. Marianne Gallardo</p>
     </div>
 
+    <div class="entourage-pair">
+      <div class="entourage-role">
+        <h3>Best Man</h3>
+        <p>Mr. Jeymart Ventenilla</p>
+      </div>
+      <div class="entourage-role">
+        <h3>Maid of Honor</h3>
+        <p>Lahra Jane Abdon</p>
+      </div>
+    </div>
+
+    <div class="entourage-pair">
+      <div class="entourage-role">
+        <h3>Groomsmen</h3>
+        <p>Mr. Raihann Castro<br>Mr. John Lloyd Jaime<br>Mr. Allan Ursua</p>
+      </div>
+      <div class="entourage-role">
+        <h3>Bridesmaids</h3>
+        <p>Ms. Pauline Abdon Ilagan<br>Ms. Glory Ann Hortaliza<br>Ms. Irah Almedilla</p>
+      </div>
+    </div>
+
     <h3 class="sponsor-title">Secondary Sponsors</h3>
-    <div class="role-list">
-      <p>Lahra Jane Abdon<strong>Maid of Honor</strong></p>
-      <p>Mr. Jeymart Ventenilla<strong>Best Man</strong></p>
-      <p>Ms. Judith Agapito<br>Mr. Kenneth Soriano<strong>Veil</strong></p>
-      <p>Ms. Mariya Teresa Gallardo<br>Mr. Jose Anilao Jr.<strong>Candle</strong></p>
-      <p>Ms. Patricia Ridderström<br>Mr. John Paul Santiago Naranjo<strong>Cord</strong></p>
+    <div class="entourage-secondary-grid">
+      <div class="entourage-role">
+        <h3>Candle</h3>
+        <p>Ms. Mariya Teresa Gallardo<br>Mr. Jose Anilao Jr.</p>
+      </div>
+      <div class="entourage-role">
+        <h3>Cord</h3>
+        <p>Ms. Patricia Ridderström<br>Mr. John Paul Santiago Naranjo</p>
+      </div>
+      <div class="entourage-role" style="grid-column:1 / -1">
+        <h3>Veil</h3>
+        <p>Ms. Judith Agapito<br>Mr. Kenneth Soriano</p>
+      </div>
     </div>
 
-    <div class="role-list">
-      <p>Ms. Pauline Abdon Ilagan<br>Ms. Glory Ann Hortaliza<br>Ms. Irah Almedilla<strong>Bridesmaids</strong></p>
-      <p>Mr. Raihann Castro<br>Mr. John Lloyd Jaime<br>Mr. Allan Ursua<strong>Groomsmen</strong></p>
-      <p>Ms. Gilyen Aduca<strong>Ring Bearer</strong></p>
-      <p>Mr. Mishael Castro<strong>Coin Bearer</strong></p>
-      <p>Mr. Kyle Andre Abdon Acuzar<strong>Bible Bearer</strong></p>
+    <div class="entourage-bearers">
+      <div class="entourage-role">
+        <h3>Ring Bearer</h3>
+        <p>Ms. Gilyen Aduca</p>
+      </div>
+      <div class="entourage-role">
+        <h3>Bible Bearer</h3>
+        <p>Mr. Kyle Andre Abdon Acuzar</p>
+      </div>
+      <div class="entourage-role">
+        <h3>Coin Bearer</h3>
+        <p>Mr. Mishael Castro</p>
+      </div>
     </div>
 
-    <p class="small-label" style="margin-top:30px">Flower Girls</p>
-    <p style="font-size:18px;line-height:1.8;margin-top:12px">
-      Sky Kierleigh Laygo<br>
-      Priya De Vera<br>
-      Ava Chandale C. Surio
-    </p>
+    <div class="entourage-flower-girls">
+      <h3>Flower Girls</h3>
+      <p>Sky Kierleigh Laygo<br>Priya De Vera<br>Ava Chandale C. Surio</p>
+    </div>
   </div>
 </section>
 
