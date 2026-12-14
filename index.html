@@ -218,9 +218,11 @@ section {position:relative;overflow:hidden}
 .cover-verse {
   position:absolute;
   top:35px;
-  left:7%;
-  max-width:260px;
-  text-align:left;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(90%,520px);
+  max-width:520px;
+  text-align:center;
   font-size:12px;
   letter-spacing:2px;
   line-height:1.6;
@@ -682,6 +684,50 @@ section {position:relative;overflow:hidden}
   border-bottom:1px solid rgba(121,92,65,.18);
 }
 .dress-group:last-child {border-bottom:0;padding-bottom:2px}
+.parents-color-palette {text-align:center}
+.parents-color-palette h3 {
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.35;
+  text-transform:uppercase;
+  margin-bottom:12px;
+  color:#28231f;
+}
+.parents-color-palette .dress-swatches {
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:24px;
+  max-width:470px;
+  width:100%;
+  margin:0 auto 10px;
+}
+.parents-color-palette .dress-swatch {
+  width:26px;
+  height:26px;
+  margin:0 auto 6px;
+  border:1px solid rgba(60,45,35,.14);
+  box-shadow:0 1px 3px rgba(0,0,0,.10);
+}
+.parents-color-palette .dress-swatch-label {
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  line-height:1.25;
+  text-transform:uppercase;
+  color:#28231f;
+}
+.parents-color-palette .dress-description {
+  max-width:470px;
+  width:100%;
+  margin:6px auto 0;
+  padding:0 4px;
+  text-align:center;
+  font-family:Georgia,serif;
+  font-size:10px;
+  line-height:1.35;
+  color:#51463d;
+}
 .dress-group h3 {
   font-family:Arial,sans-serif;
   font-size:14px;
@@ -757,26 +803,6 @@ section {position:relative;overflow:hidden}
   font-size:17px;
   margin-top:35px;
   line-height:2;
-}
-.gift-qr-wrap {
-  width:min(260px,78vw);
-  margin:28px auto 0;
-  padding:12px;
-  background:#fff;
-  border:1px solid rgba(153,119,75,.45);
-  box-shadow:0 10px 28px rgba(59,21,17,.12);
-}
-.gift-qr {
-  display:block;
-  width:100%;
-  height:auto;
-}
-.gift-qr-caption {
-  margin:14px auto 0;
-  max-width:420px;
-  font-size:17px;
-  line-height:1.5;
-  color:var(--dark);
 }
 
 /* FINAL NOTE */
@@ -1279,7 +1305,7 @@ footer {
         <h2 class="dress-panel-title">WEDDING DRESS CODE &amp; ATTIRE GUIDE</h2>
         <div class="dress-flourish">❧ ❧ ❧</div>
 
-        <div class="dress-group">
+        <div class="dress-group parents-color-palette">
           <h3>Parents of the Bride &amp; Groom</h3>
           <div class="dress-swatches">
             <div class="dress-swatch-item">
@@ -1384,14 +1410,6 @@ footer {
     request no boxed gifts—a monetary contribution toward our future
     together would be deeply appreciated.
   </p>
-
-  <div class="gift-qr-wrap">
-    <img class="gift-qr"
-         src="qr-code.jpeg"
-         alt="InstaPay QR code for monetary wedding gifts"
-         loading="lazy">
-  </div>
-  <p class="gift-qr-caption">For monetary gifts, you may scan the InstaPay QR code above. Thank you for your generosity and love.</p>
 
   <p class="gift-thanks">THANK YOU<br>FOR YOUR KINDNESS</p>
 </section>
